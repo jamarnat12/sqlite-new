@@ -6,7 +6,10 @@ import sys
 # --- Configuration ---
 MODEL_NAME = "mistral-nemo"
 CONTEXT_WINDOW = 4096
-DB_PATH = "data/chat_history.db"
+
+# Get the directory of the script to ensure paths are always relative to it (USB drive)
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(SCRIPT_DIR, "data", "chat_history.db")
 
 class ChatApp:
     def __init__(self):
@@ -94,10 +97,21 @@ class ChatApp:
                 continue
 
             if user_input.startswith("/file "):
-                filepath = user_input[6:].strip()
+                parts = user_input[6:].strip().split(maxsplit=1)
+                if not parts:
+                    print("Usage: /file <path> [optional question]")
+                    continue
+
+                filepath = parts[0]
+                question = parts[1] if len(parts) > 1 else ""
+
                 if os.path.exists(filepath):
                     content = self.read_file_content(filepath)
-                    user_input = f"Content of file {filepath}:\n\n{content}\n\nUser Question: Please summarize or discuss this file."
+                    if question:
+                        user_input = f"Context from file {filepath}:\n\n{content}\n\nQuestion: {question}"
+                    else:
+                        # Just load it as context for the next interaction
+                        user_input = f"I am loading the content of {filepath} into our conversation context.\n\n{content}\n\n(File loaded. How would you like me to use this information?)"
                     print(f"Loaded file: {filepath}")
                 else:
                     print(f"File not found: {filepath}")
