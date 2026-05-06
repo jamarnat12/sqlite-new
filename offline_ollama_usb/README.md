@@ -22,10 +22,17 @@ This project is designed to run Ollama and a Mistral-Nemo chat interface directl
    - Install necessary dependencies (`ollama` library).
    - Attempt to pull the `mistral-nemo` model to the USB drive.
 
+## Hardware Support
+
+- **CPU:** Automatically detects core count and uses 80% for optimal speed.
+- **Intel Arc GPU:** Detects Arc GPUs and provides an option during setup to enable experimental support.
+  - *Requirement:* To use the GPU, the host computer must have Intel drivers installed (`intel-opencl-icd`, `intel-level-zero-gpu`).
+
 ## Customization
 
-- **Performance:** You can adjust `NUM_THREADS` and `CONTEXT_WINDOW` at the top of `src/main.py`.
-- **Model Size:** By default, it pulls `mistral-nemo`. If you need it to be even faster or smaller, you can change the model name in `src/main.py` to a more quantized version (e.g., `mistral-nemo:12b-instruct-v1-q2_K`).
+- **Interactive Threads:** Type `/threads 10` during chat to change CPU usage on the fly.
+- **Context Window:** Adjust `CONTEXT_WINDOW` in `src/main.py`.
+- **Model Size:** By default, it pulls `mistral-nemo`. For faster performance on weaker hardware, change the model name in `src/main.py` to a more quantized version (e.g., `mistral-nemo:12b-instruct-v1-q2_K`).
 
 ## Usage
 
